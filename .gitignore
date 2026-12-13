@@ -1,0 +1,13 @@
+# Secrets - never commit
+.env
+
+# PHP / Composer
+/vendor/
+composer.phar
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
