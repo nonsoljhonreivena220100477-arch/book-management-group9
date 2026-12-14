@@ -4,6 +4,7 @@ session_start();
 require __DIR__ . '/../config/db.php';
 $pdo = getDB();
 $search = trim($_GET['search'] ?? '');
+$categoryId = $_GET['category'] ?? '';
 $sql = 'SELECT b.*, c.name AS category_name
  FROM books b
  LEFT JOIN categories c ON c.id = b.category_id
@@ -14,10 +15,15 @@ if ($search !== '') {
  $params[':s1'] = '%' . $search . '%';
  $params[':s2'] = '%' . $search . '%';
 }
+if ($categoryId !== '' && ctype_digit((string) $categoryId)) {
+ $sql .= ' AND b.category_id = :cat';
+ $params[':cat'] = (int) $categoryId;
+}
 $sql .= ' ORDER BY b.title ASC';
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $books = $stmt->fetchAll();
+$categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
 $base = '..';
 $pageTitle = 'Books';
 require __DIR__ . '/../includes/header.php';
@@ -26,6 +32,14 @@ require __DIR__ . '/../includes/header.php';
 <form method="get" class="filter-form">
  <input type="text" name="search" placeholder="Search title or author"
  value="<?= htmlspecialchars($search) ?>">
+ <select name="category">
+ <option value="">All categories</option>
+ <?php foreach ($categories as $c): ?>
+ <option value="<?= $c['id'] ?>" <?= ((string) $c['id'] === (string) $categoryId) ? 'selected' : '' ?>>
+ <?= htmlspecialchars($c['name']) ?>
+ </option>
+ <?php endforeach; ?>
+ </select>
  <button type="submit" class="btn">Search</button>
  <a href="list.php" class="btn btn-secondary">Reset</a>
 </form>
