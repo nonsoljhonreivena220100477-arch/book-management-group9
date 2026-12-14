@@ -3,11 +3,17 @@
 session_start();
 require __DIR__ . '/../config/db.php';
 $pdo = getDB();
+$search = trim($_GET['search'] ?? '');
 $sql = 'SELECT b.*, c.name AS category_name
  FROM books b
  LEFT JOIN categories c ON c.id = b.category_id
  WHERE 1=1';
 $params = [];
+if ($search !== '') {
+ $sql .= ' AND (b.title LIKE :s1 OR b.author LIKE :s2)';
+ $params[':s1'] = '%' . $search . '%';
+ $params[':s2'] = '%' . $search . '%';
+}
 $sql .= ' ORDER BY b.title ASC';
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
@@ -17,6 +23,12 @@ $pageTitle = 'Books';
 require __DIR__ . '/../includes/header.php';
 ?>
 <h1>Books</h1>
+<form method="get" class="filter-form">
+ <input type="text" name="search" placeholder="Search title or author"
+ value="<?= htmlspecialchars($search) ?>">
+ <button type="submit" class="btn">Search</button>
+ <a href="list.php" class="btn btn-secondary">Reset</a>
+</form>
 <table>
  <thead>
  <tr>
