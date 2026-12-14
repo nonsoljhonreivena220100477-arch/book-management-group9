@@ -24,6 +24,30 @@ $old = [
  'category_id' => (string) ($book['category_id'] ?? ''),
  'year_published' => (string) $book['year_published'], 'quantity' => (string) $book['quantity'],
 ];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+ foreach ($old as $key => $_) {
+ $old[$key] = trim($_POST[$key] ?? '');
+ }
+ if (!$errors) {
+ $stmt = $pdo->prepare(
+ 'UPDATE books SET title = :title, author = :author, isbn = :isbn,
+ category_id = :category_id, year_published = :year, quantity = :qty
+ WHERE id = :id'
+ );
+ $stmt->execute([
+ ':title' => $old['title'],
+ ':author' => $old['author'],
+ ':isbn' => $old['isbn'],
+ ':category_id' => $old['category_id'] !== '' ? (int) $old['category_id'] : null,
+ ':year' => (int) $old['year_published'],
+ ':qty' => (int) $old['quantity'],
+ ':id' => $id,
+ ]);
+ $_SESSION['flash'] = 'Book updated successfully.';
+ header('Location: list.php');
+ exit;
+ }
+}
 $base = '..';
 $pageTitle = 'Edit Book';
 $formAction = 'edit.php?id=' . $id;
