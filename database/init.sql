@@ -24,3 +24,13 @@ CREATE TABLE IF NOT EXISTS books (
     CONSTRAINT fk_books_category FOREIGN KEY (category_id) 
         REFERENCES categories(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
+
+INSERT INTO categories (name) 
+VALUES ('Fiction'), ('Science'), ('Technology'), ('History');
+
+INSERT INTO books (title, author, isbn, category_id, year_published, quantity)
+VALUES 
+('Noli Me Tangere', 'Jose Rizal', '9789712715778', 1, 1887, 5),
+('A Brief History of Time', 'Stephen Hawking', '9780553380163', 2, 1988, 3),
+('Clean Code', 'Robert C. Martin', '9780132350884', 3, 2008, 2),
+('Sapiens: A Brief History of Humankind', 'Yuval Noah Harari', '9780062316097', 4, 2011, 4);
