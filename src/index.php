@@ -11,7 +11,7 @@ $base = '';
 $pageTitle = 'Home';
 require __DIR__ . '/includes/header.php';
 ?>
-<h1>Book Management System</h1>
+<h1>Our Book Catalog</h1>
 <p>Keep a record of the library's books: add, view, search, update and delete them.</p>
 
 <div class="stats">
