@@ -11,7 +11,11 @@ $base = '';
 $pageTitle = 'Home';
 require __DIR__ . '/includes/header.php';
 ?>
+<<<<<<< HEAD
 <h1>Our Book Catalog</h1>
+=======
+<h1>Library Book Records</h1>
+>>>>>>> 32839ba210f068a72774355c68dc6db26185f02b
 <p>Keep a record of the library's books: add, view, search, update and delete them.</p>
 
 <div class="stats">
