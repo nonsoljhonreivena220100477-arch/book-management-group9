@@ -366,3 +366,51 @@ select:focus {
     min-width: 210px;
 }
 
+.book-form {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--oak);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    max-width: 540px;
+    display: grid;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.book-form label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--binding);
+}
+
+.book-form input,
+.book-form select {
+    font-weight: 400;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 14px;
+    }
+
+    main.container {
+        padding-top: 20px;
+        padding-bottom: 42px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 0.85rem;
+    }
+
+    th,
+    td {
+        padding: 9px 10px;
+    }
+}
