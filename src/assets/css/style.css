@@ -1,0 +1,120 @@
+:root {
+    --parchment: #f6f2ea;
+    --leather: #c29b87;
+    --oak: #a97954;
+    --manuscript: #1e423f;
+    --manuscript-dark: #152f2d;
+    --binding: #532c2e;
+    --crimson: #34000b;
+    --paper: #fffdf9;
+    --paper-alt: #efe9dd;
+    --ink: #1e1b18;
+    --ink-muted: #5e554c;
+    --rule: #dfd6c7;
+    --shadow-card: 0 8px 24px rgba(52, 0, 11, 0.06);
+    --shadow-soft: 0 2px 8px rgba(30, 66, 63, 0.06);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--parchment);
+    background-image:
+        radial-gradient(circle at 10% 6%, rgba(194, 155, 135, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 92% 12%, rgba(30, 66, 63, 0.11) 0%, transparent 38%),
+        radial-gradient(rgba(169, 121, 84, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(169, 121, 84, 0.04), rgba(83, 44, 46, 0.04));
+    background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+main.container {
+    flex: 1 0 auto;
+    padding-top: 30px;
+    padding-bottom: 56px;
+}
+
+.site-header {
+    background: linear-gradient(135deg, var(--manuscript-dark) 0%, var(--manuscript) 65%, #275450 100%);
+    color: var(--paper);
+    border-bottom: 3px solid var(--oak);
+    box-shadow: var(--shadow-soft);
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.site-header a {
+    color: var(--paper);
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.brand {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 1.22rem;
+    letter-spacing: 0.02em;
+    border-left: 3px solid var(--leather);
+    padding: 4px 10px 4px 12px;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.site-header nav a {
+    margin-left: 0;
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 253, 249, 0.9);
+    border: 1px solid transparent;
+}
+
+.site-header nav a:hover {
+    background: rgba(255, 253, 249, 0.14);
+    border-color: rgba(194, 155, 135, 0.45);
+    color: var(--paper);
+    text-decoration: none;
+}
+
+.site-footer {
+    margin-top: auto;
+    text-align: center;
+    color: var(--ink-muted);
+    padding: 18px 22px;
+    font-size: 0.85rem;
+    background: var(--paper-alt);
+    border-top: 2px solid var(--leather);
+}
+
